@@ -12,6 +12,12 @@ Abre **Probar la demo.cmd** para probar con datos ficticios o **Configurar este 
 
 Para actualizar, cierra el servidor con **Ctrl+C**, ejecuta `git pull --ff-only` dentro del clon y vuelve a abrir **Abrir Larry's Hoard.cmd**.
 
+## Mis plantillas
+
+Desde **Mis plantillas**, asigna un nombre a tu flujo, indica la rama de partida, los destinos de las PR de cada componente y las columnas de tu hoja de planificación. Pulsa **Guardar plantilla** y después **Usar en este puesto**. La selección se recuerda para esa carpeta de equipo. **Volver al perfil del equipo** recupera sus reglas originales.
+
+La biblioteca se guarda en `plantillas.sqlite3`, en la carpeta de datos del puesto. Con la ubicación predeterminada queda fuera del clon y se conserva al actualizar la aplicación.
+
 ## Qué hace
 
 Las decisiones sobre selección de encargos, revisión del diff, contexto y recuperación tienen ejemplos y fuentes en [Referencias de diseño](REFERENCIAS.md). También puedes buscar Backstage, Aider o Symphony con **Ctrl K**.

@@ -103,3 +103,7 @@ relevo/web/static/team-start.js
 relevo/web/static/vulns.js
 relevo/web/static/workstation.css
 relevo/web/static/workstation.js
+
+relevo/core/local_templates.py
+relevo/web/static/templates.html
+relevo/web/static/templates.js

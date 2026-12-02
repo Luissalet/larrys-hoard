@@ -14,3 +14,4 @@ credenciales.json.nuevo
 me.json
 .env
 .env.*
+plantillas.sqlite3*

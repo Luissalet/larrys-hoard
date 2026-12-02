@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mis plantillas · Larry's Hoard</title>
+<link rel="stylesheet" href="/setup.css"><link rel="stylesheet" href="/team-start.css"><script defer src="/templates.js"></script></head>
+<body><main class="setup team-start">
+<nav><a class="setup-brand" href="/">Larry's Hoard</a><a href="/setup.html">Configurar puesto</a></nav>
+<h1>Mis plantillas</h1>
+<p>Guarda tus flujos en este ordenador. Puedes usar una plantilla distinta para cada carpeta de equipo.</p>
+<p id="active" role="status"></p>
+<label>Plantilla<select id="choose"><option value="">Nueva plantilla</option></select></label>
+<form id="editor" hidden>
+<fieldset><legend>Ramas</legend>
+<label>Nombre de la plantilla<input name="label" required maxlength="100"></label>
+<div class="pair"><label>Rama de partida<input name="base" required maxlength="100" placeholder="main"></label>
+<label>Prefijo para las ramas de trabajo<input name="prefix" maxlength="40" placeholder="feature/"></label></div>
+<label>Ramas de integración (opcional, separadas por comas)<input name="integrations" placeholder="staging, qa"></label>
+</fieldset>
+<fieldset><legend>Componentes</legend>
+<p>Indica los destinos de las PR en orden. Si el destino depende del repositorio, escribe <code>@integration</code> y define arriba las ramas posibles.</p>
+<div id="components"></div><button id="add" type="button">Añadir componente</button></fieldset>
+<fieldset><legend>Planning</legend>
+<div class="pair"><label>Nombre de la hoja<input name="sheet" required maxlength="31"></label>
+<label>Fila de encabezados<input type="number" name="header" min="1" max="1048575" required></label></div>
+<p>Usa el texto del encabezado o la letra de columna con el formato <code>col:D</code>.</p>
+<div id="columns" class="pair"></div></fieldset>
+<div class="setup-actions"><button type="submit" class="primary">Guardar plantilla</button>
+<button type="button" id="use" hidden>Usar en este puesto</button>
+<button type="button" id="reset" hidden>Volver al perfil del equipo</button></div></form>
+<p id="feedback" role="status" aria-live="polite"></p>
+</main></body></html>

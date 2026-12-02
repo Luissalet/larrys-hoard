@@ -19,7 +19,7 @@ from ..connectors import jira_csv
 from ..connectors._http import ConnectorError
 from ..connectors.github import GitHub
 from ..connectors.jira import Jira
-from . import gitobs, reports
+from . import gitobs, reports, local_templates
 from .events import EventLog, slug
 from .identity import Assignments, normalized
 from .profile import Profile
@@ -53,6 +53,9 @@ class Service:
         self.profile = Profile.load(profile_path or (str(shared) if shared.exists() else ""))
         self._uses_team_profile = not profile_path or Path(profile_path).resolve() == shared.resolve()
         self._profile_stamp = shared.stat().st_mtime_ns if self._uses_team_profile and shared.is_file() else 0
+        self._profile_source = profile_path
+        self._template_stamp, active_template = local_templates.active(self)
+        self.profile = local_templates.overlay(self.profile, active_template)
         self.log = EventLog(self.team, self.author)
         self.route = resolve_route()
         self._lock = threading.RLock()
@@ -153,14 +156,15 @@ class Service:
 
     def reload_profile(self) -> None:
         shared = self.team / "perfil.json"
-        if self._uses_team_profile and shared.is_file():
-            with self._lock:
-                stamp = shared.stat().st_mtime_ns
-                if stamp != self._profile_stamp:
-                    profile = Profile.load(shared)
-                    self.profile = profile
-                    self._profile_stamp = stamp
-                    self._cache = ("", {})
+        with self._lock:
+            stamp = shared.stat().st_mtime_ns if self._uses_team_profile and shared.is_file() else 0
+            template_stamp, template = local_templates.active(self)
+            if (stamp, template_stamp) != (self._profile_stamp, self._template_stamp):
+                source = shared if stamp else self._profile_source
+                self.profile = local_templates.overlay(Profile.load(source), template)
+                self._profile_stamp = stamp
+                self._template_stamp = template_stamp
+                self._cache = ("", {})
 
     def jira(self) -> Jira | None:
         cfg, tok = self.profile["jira"], self._tokens()
@@ -357,7 +361,7 @@ class Service:
     def state(self, stamp: str = "") -> dict:
         from .attention import decisions
         self.reload_profile()
-        current = self.log.stamp() + f"|{self.me_path.stat().st_mtime_ns if self.me_path.exists() else 0}|{self._profile_stamp}"
+        current = self.log.stamp() + f"|{self.me_path.stat().st_mtime_ns if self.me_path.exists() else 0}|{self._profile_stamp}|{self._template_stamp}"
         cards = self._cards()
         reviews = self.chain.reviews.attention_states()
         if reviews:
@@ -376,7 +380,7 @@ class Service:
             for h in v["history"]:
                 events.append({**h, "card": v["id"], "ticket": v["record"]["ticket"], "title": v["record"]["title"]})
         events.sort(key=lambda e: -e["ts"])
-        return {"me": self.me(), "team": self.profile["team"], "stamp": current, "profileStamp": str(self._profile_stamp), "cards": views,
+        return {"me": self.me(), "team": self.profile["team"], "stamp": current, "profileStamp": f"{self._profile_stamp}|{self._template_stamp}", "cards": views,
                 "events": events[:150], "people": self.people(views), "sync": {"authors": self.log.authors(), "peer": self.peer_status},
                 "attention": decisions(views, cards, reviews, self.me()["repos"], self.author)}
 

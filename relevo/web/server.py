@@ -166,6 +166,9 @@ class Handler(BaseHTTPRequestHandler):
                 return 403, {"error": "Abre el asistente desde tu propio puesto local."}
             from .. import setup
             return setup.initial(s)
+        if path == "/api/templates":
+            from ..core import local_templates
+            return local_templates.listing(s)
         if path == "/api/team-start":
             if self.server.shared:
                 return 403, {"error": "Abre el alta del equipo desde un puesto local."}
@@ -268,6 +271,9 @@ class Handler(BaseHTTPRequestHandler):
             raise ValueError("Acción de recuperación desconocida.")
         if path == "/api/rules":
             return rules.save(s, d)
+        if path == "/api/templates":
+            from ..core import local_templates
+            return local_templates.change(s, d)
         if path == "/api/team-start":
             if self.server.shared:
                 return 403, {"error": "Abre el alta del equipo desde un puesto local."}

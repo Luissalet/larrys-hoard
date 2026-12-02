@@ -164,6 +164,9 @@ def diagnose(service, data):
     if target != service.team or (target / "perfil.json").is_file():
         try:
             profile = Profile.load(target / "perfil.json" if (target / "perfil.json").is_file() else "")
+            from .core import local_templates
+            _, template = local_templates.active(service, target)
+            profile = local_templates.overlay(profile, template)
             add("Perfil de equipo", "ok" if profile.path else "info",
                 "Se leyó perfil.json." if profile.path else "Se usarán las convenciones generales.")
         except (OSError, ValueError, TypeError, KeyError, AttributeError, re.error):
@@ -269,11 +272,15 @@ def main():
                                 bind=None, port=args.port, peer=None, open=False)
     class FirstRun(Handler):
         def get(self, path, q):
+            if path == "/api/templates":
+                return super().get(path, q)
             if path == "/api/setup":
                 return {**initial(self.server.service), "first_run": True}
             raise ValueError("Guarda el puesto para abrir el tablero.")
 
         def post(self, path, body):
+            if path == "/api/templates":
+                return super().post(path, body)
             if path == "/api/setup/check":
                 return diagnose(self.server.service, body)
             if path == "/api/setup/browse":
