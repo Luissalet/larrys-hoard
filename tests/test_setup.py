@@ -42,6 +42,22 @@ class SetupTest(unittest.TestCase):
         self.assertEqual(Service(s.data).team, Path(data["team"]))
         self.assertNotIn("synthetic", str(setup.initial(s)))
 
+    def test_setup_hides_identity_and_path_before_and_after_save(self):
+        service = self.service
+        initial = setup.initial(service)
+        self.assertEqual((initial["settings"]["name"], initial["settings"]["team"]), ("", ""))
+        self.assertNotIn(str(service.data), str(initial))
+        folder = self.base / "carpeta elegida"
+        folder.mkdir()
+        setup.save(service, {**initial["settings"], "name": "Alias de prueba", "team": str(folder)})
+        reopened = setup.initial(service)
+        self.assertTrue(reopened["name_configured"])
+        self.assertNotIn("Alias de prueba", str(reopened))
+        self.assertNotIn(str(folder), str(reopened))
+        setup.save(service, reopened["settings"])
+        stored = service._read_me()
+        self.assertEqual((stored["name"], stored["team"]), ("Alias de prueba", str(folder)))
+
     def test_archive_repeatable_and_excludes_workstation_data(self):
         import zipfile
         first = build_zip(self.base / "a.zip")
@@ -59,7 +75,7 @@ class SetupTest(unittest.TestCase):
         xlsx.write_simple(book, "Historias", [["Título", "Responsable", "ID JIRA"], ["Prueba", "Eva", "TEST-12"]])
         before = book.read_bytes()
         payload = setup.initial(self.service)["settings"]
-        payload.update(planning=str(book), repos={"checkout": str(repo)})
+        payload.update(name="Eva", planning=str(book), repos={"checkout": str(repo)})
         result = {row["label"]: row["state"] for row in setup.diagnose(self.service, payload)["checks"]}
         self.assertEqual(result["Planning"], "ok")
         self.assertEqual(result["checkout"], "ok")

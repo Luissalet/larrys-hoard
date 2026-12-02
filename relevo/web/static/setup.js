@@ -74,6 +74,9 @@
   async function fill() {
     const data = await api("setup");
     byId("team-profile").hidden = Boolean(data.first_run);
+    form.elements.name.required = !data.name_configured;
+    if (data.name_configured) form.elements.name.placeholder = "Conservar el nombre guardado";
+    if (data.team_configured) form.elements.team.placeholder = "Conservar la carpeta configurada";
     const engines = form.elements.engine;
     engines.add(new Option("Según el perfil del equipo", ""));
     for (const item of data.engines) engines.add(new Option(item.label, item.id));

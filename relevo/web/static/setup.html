@@ -7,13 +7,13 @@
 <p><a href="/templates.html">Mis plantillas de trabajo</a></p>
 <form id="setup-form">
 <fieldset><legend>Mi equipo</legend>
-<label>Mi nombre de trabajo<input name="name" required maxlength="120" autocomplete="off"></label>
+<label>Mi nombre de trabajo<input name="name" placeholder="Escribe un nombre de trabajo" required maxlength="120" autocomplete="off"></label>
 <details><summary>Jira o el planning muestran otro nombre</summary>
 <label>Otros nombres tuyos en el planning<textarea name="planning_aliases" rows="2" placeholder="Un nombre completo por línea"></textarea></label>
 <label>Nombres o identificadores tuyos en Jira<textarea name="jira_aliases" rows="2" placeholder="Un nombre, usuario o ID de cuenta por línea"></textarea></label>
 <label>ID o usuario de Jira para distinguir homónimos <small>(opcional)</small><input name="jira_id" maxlength="160"></label>
 <small>Se busca la coincidencia completa en cada fuente. Si indicas un ID, los CSV tendrán que incluirlo como responsable o en «Assignee ID». Las revisiones y fusiones utilizan la cuenta de la forja.</small></details>
-<label>Carpeta del equipo<span class="field-path"><input name="team" required><button type="button" data-browse="team">Explorar</button></span></label>
+<label>Carpeta del equipo<span class="field-path"><input name="team" autocomplete="off" placeholder="Usar la carpeta local del puesto"><button type="button" data-browse="team">Explorar</button></span></label>
 <small>Para colaborar por carpeta, elige la copia sincronizada del equipo en este PC. <a id="team-profile" hidden href="/team-start.html">Crear perfil del equipo</a></small></fieldset>
 <fieldset><legend>Fuentes de trabajo</legend>
 <label>Libro del planning <small>(opcional)</small><span class="field-path"><input name="planning"><button type="button" data-browse="planning">Explorar</button></span></label>

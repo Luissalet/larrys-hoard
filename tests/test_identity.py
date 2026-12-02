@@ -21,7 +21,7 @@ class AssignmentIdentityTest(unittest.TestCase):
         self.root = Path(tmp.name)
         self.s = Service(self.root / "local", self.root / "equipo", "Juanma")
         self.data = setup.initial(self.s)["settings"]
-        self.data.update(planning_aliases=["Juan María"], jira_aliases=["JM Robledo"])
+        self.data.update(name="Juanma", planning_aliases=["Juan María"], jira_aliases=["JM Robledo"])
         setup.save(self.s, self.data)
 
     def test_source_specific_exact_names_and_local_storage(self):

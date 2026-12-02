@@ -54,11 +54,10 @@ def serve(a) -> None:
             local.connect_peer(invitation, persist=bool(a.peer))
         except ValueError as exc:
             print(f"Sincronización pendiente. {exc}", flush=True)
-    print(f"Puesto personal de {service.author}: {local.url}", flush=True)
+    print(f"Puesto personal: {local.url}", flush=True)
     if public:
         print(f"Invitación de lectura: {public.invite}", flush=True)
         print("Para vincular otro puesto, abre Compartir equipo en tu puesto personal.", flush=True)
-    print(f"Carpeta del equipo: {service.team}", flush=True)
     if a.open:
         webbrowser.open(local.url)
     try:

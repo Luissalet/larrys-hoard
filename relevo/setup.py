@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import ctypes
 import json
 import os
@@ -49,13 +50,13 @@ def _form(service, data):
         if not (p := _path(path)):
             raise ValueError("Elige una carpeta para cada repositorio.")
         repos[name.strip()] = p
-    name = str(data.get("name", "")).strip()
+    existing = service._read_me()
+    name = str(data.get("name", "")).strip() or (existing.get("name", "") if existing.get("setup_complete") else "")
     if not name or len(name) > 120:
         raise ValueError("Escribe el nombre que aparece en el planning.")
     mode = data.get("planning_mode", "manual")
     if mode not in ("manual", "file", "browser"):
         raise ValueError("Selecciona el modo del planning.")
-    existing = service._read_me()
     jira_id = data.get("jira_id", existing.get("jira_id", ""))
     if not isinstance(jira_id, str) or len(jira_id) > 160 or any(ord(c) < 32 for c in jira_id):
         raise ValueError("Revisa el ID de cuenta de Jira.")
@@ -63,22 +64,28 @@ def _form(service, data):
             "jira_id": jira_id.strip(),
             "planning_aliases": aliases(data.get("planning_aliases", existing.get("planning_aliases", []))),
             "jira_aliases": aliases(data.get("jira_aliases", existing.get("jira_aliases", []))),
-            "team": _path(data.get("team")) or str(service.team),
+            "team": _path(data.get("team")) or existing.get("team") or str(service.team),
             "planning": _path(data.get("planning")), "planning_mode": mode,
             "jira_export": _path(data.get("jira_export")), "repos": repos,
             "engine": str(data.get("engine", "")).strip(), "model": str(data.get("model", "")).strip()}
 
 
+def _station_id(path):
+    return hashlib.sha256(os.path.normcase(str(Path(path).resolve())).encode("utf-8")).hexdigest()
+
+
 def initial(service):
     live = service.me()
     saved = service._read_me()
-    value = {key: live[key] for key in ("name", "team", "repos", "planning", "planning_mode", "jira_export", "engine", "model")}
-    value.update({k: saved[k] for k in ("name", "team") if saved.get(k)})
+    value = {key: live[key] for key in ("repos", "planning", "planning_mode", "jira_export", "engine", "model")}
+    value.update(name="", team="")
     value.update({k: aliases(saved.get(k, [])) for k in ("planning_aliases", "jira_aliases")})
     value["jira_id"] = saved.get("jira_id", "")
     if "planning_mode" not in saved:
         value["planning_mode"] = "manual"
-    return {"product": SIGNATURE, "settings": value, "data": str(service.data),
+    return {"product": SIGNATURE, "settings": value, "station_id": _station_id(service.data),
+            "name_configured": bool(saved.get("setup_complete") and saved.get("name")),
+            "team_configured": bool(saved.get("team")),
             "engines": [{"id": key, "label": v.get("label", key)}
                         for key, v in catalog(service.profile["engines"]).items()]}
 
@@ -298,7 +305,7 @@ def main():
             opener = build_opener(ProxyHandler({}))
             with opener.open(base + "/api/setup", timeout=2) as res:
                 state = json.load(res)
-            if state.get("product") != SIGNATURE or Path(state["data"]).resolve() != args.data.resolve():
+            if state.get("product") != SIGNATURE or state.get("station_id") != _station_id(args.data):
                 raise ValueError
         except (OSError, ValueError, KeyError, URLError):
             parser.exit(1, f"El puerto {args.port} ya está en uso por otro proceso o puesto.\n")
