@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>Larry's Hoard · Mesa de trabajo</title>
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/change-review.css"><link rel="stylesheet" href="/knowledge.css"><link rel="stylesheet" href="/rules.css"><link rel="stylesheet" href="/workstation.css">
+<script src="/app.js" defer></script><script src="/jornada.js" defer></script><script src="/change-review.js" defer></script><script src="/connect.js" defer></script><script src="/knowledge.js" defer></script><script src="/rules.js" defer></script><script src="/guide.js" defer></script><script src="/metrics.js" defer></script><script src="/vulns.js" defer></script><script src="/workstation.js" defer></script><script src="/sharing.js" defer></script>
+<script src="/delivery.js" defer></script>
+<link rel="stylesheet" href="/attention.css"><script src="/attention.js" defer></script>
+</head>
+<body><div class="shell"><aside>
+<div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Larry's Hoard</div>
+<button id="nav-toggle" type="button" aria-controls="sidebar-links" aria-expanded="false"><svg class="nav-icon" aria-hidden="true"><use href="/icons.svg#menu"></use></svg> Menú</button>
+<div id="sidebar-links">
+<div class="workspace"><b id="teamName">Equipo</b><small id="teamSub">Conectando</small></div>
+<nav aria-label="Vistas">
+<button data-nav="team" type="button"><svg class="nav-icon" aria-hidden="true"><use href="/icons.svg#team"></use></svg>Mesa del equipo</button>
+<button data-nav="mine" type="button"><svg class="nav-icon" aria-hidden="true"><use href="/icons.svg#mine"></use></svg>Mis historias</button>
+<button data-nav="attention" type="button"><svg class="nav-icon" aria-hidden="true"><use href="/icons.svg#attention"></use></svg>Necesita atención <span id="attention-count" class="attention-count"></span></button>
+<button data-nav="merges" type="button"><svg class="nav-icon" aria-hidden="true"><use href="/icons.svg#merges"></use></svg>Fusiones</button>
+<button data-nav="people" type="button"><svg class="nav-icon" aria-hidden="true"><use href="/icons.svg#people"></use></svg>Equipo</button>
+<button data-nav="activity" type="button"><svg class="nav-icon" aria-hidden="true"><use href="/icons.svg#activity"></use></svg>Actividad</button>
+</nav>
+<div class="nav-line"></div>
+<nav aria-label="Herramientas">
+<button data-nav="knowledge" type="button"><svg class="nav-icon" aria-hidden="true"><use href="/icons.svg#knowledge"></use></svg>Biblioteca</button>
+<button data-open-rules type="button"><svg class="nav-icon" aria-hidden="true"><use href="/icons.svg#rules"></use></svg>Reglas del equipo</button>
+<button data-tool="planning" type="button"><svg class="nav-icon" aria-hidden="true"><use href="/icons.svg#planning"></use></svg>Planning</button>
+<button data-tool="daily" type="button"><svg class="nav-icon" aria-hidden="true"><use href="/icons.svg#daily"></use></svg>Preparar daily</button>
+<button data-action="vulns" type="button"><svg class="nav-icon" aria-hidden="true"><use href="/icons.svg#rules"></use></svg>Análisis</button>
+<button data-action="metrics" type="button"><svg class="nav-icon" aria-hidden="true"><use href="/icons.svg#activity"></use></svg>Métricas</button>
+<button data-action="connect" type="button"><svg class="nav-icon" aria-hidden="true"><use href="/icons.svg#connect"></use></svg>Conexiones</button>
+<button type="button" id="share-team"><svg class="nav-icon" aria-hidden="true"><use href="/icons.svg#people"></use></svg>Compartir equipo</button>
+<a href="/setup.html" class="setup-link"><svg class="nav-icon" aria-hidden="true"><use href="/icons.svg#setup"></use></svg>Configurar puesto</a></nav>
+</div>
+<button class="identity" data-tool="station"><span class="avatar" id="initials"></span><span><b id="actorLabel"></b><small>Este puesto</small></span></button>
+</aside><main>
+<header class="work-header"><span class="crumb-label">Mesa de trabajo <i>/</i> <strong id="crumb">Equipo</strong></span>
+<button id="open-search" type="button" aria-haspopup="dialog"><svg class="nav-icon" aria-hidden="true"><use href="/icons.svg#search"></use></svg><span>Buscar en la mesa</span><kbd>Ctrl K</kbd></button>
+<span class="connection" id="sync"><i></i><span>Conectando</span></span></header>
+<div class="page"><div class="page-title"><div><p class="eyebrow" id="eyebrow"></p><h1 id="pagetitle">Mesa del equipo</h1></div><button class="primary" data-tool="new">＋ Nueva historia</button></div>
+<section id="setup-first" hidden><div><strong>Prepara tu puesto</strong><p>Elige tu nombre en el planning y conecta la carpeta del equipo y tus repositorios.</p></div><a href="/setup.html" class="primary">Abrir asistente</a></section>
+<section id="jornada" aria-labelledby="jornada-title" class="panel panel-pad"><div class="jornada-head"><h2 id="jornada-title">Mi jornada</h2><span id="jornada-engine"></span></div>
+<form id="jornada-form"><label class="jornada-label" for="jornada-command">Encargo para Larry's Hoard</label>
+<textarea id="jornada-command" rows="2">Mira qué me han encargado hoy, crea las tareas de Jira y las ramas en los repos que toquen y ponte a ello</textarea>
+<div class="jornada-options"><label for="jornada-scope">Alcance</label> <select id="jornada-scope"><option value="daily">Cola del día</option><option value="today">Sólo asignadas hoy</option></select>
+<p class="sub" id="jornada-scope-info">Se incluyen las asignaciones de hoy de Jira y del planning.</p></div>
+<div class="jornada-actions"><button class="primary" type="submit">Enviar encargo</button> <button class="secondary" type="button" id="jornada-preview">Consultar mis encargos</button></div></form>
+<div id="jornada-results" aria-live="polite"></div></section>
+<div id="notice" role="status"></div><section id="board"></section></div></main></div>
+<dialog id="dialog" aria-labelledby="dialogTitle"><div class="dialog-head"><h2 id="dialogTitle"></h2><button data-action="close" aria-label="Cerrar">×</button></div><div id="dialogBody"></div><div id="dialogMsg" role="status"></div></dialog>
+<dialog id="finder" aria-labelledby="finder-title"><div class="finder-head"><h2 id="finder-title">Buscar en la mesa</h2><button type="button" id="finder-close" aria-label="Cerrar búsqueda">×</button></div>
+<label class="finder-box"><svg class="nav-icon" aria-hidden="true"><use href="/icons.svg#search"></use></svg><input type="search" id="finder-input" autocomplete="off" maxlength="200" placeholder="Historia, regla o documentación" aria-label="Buscar historia, regla o documentación"></label>
+<p id="finder-status" role="status"></p><div id="finder-results"></div></dialog>
+</body></html>

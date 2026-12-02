@@ -1,0 +1,15 @@
+.rv-toolbar,.rv-actions,.rv-fhead,.rv-hhead,.rv-footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.rv-toolbar{margin:9px 0}.rv-toolbar .mono{margin-right:auto}.rv-file{border:1px solid #c8d3ca;margin:16px 0;border-radius:6px;overflow:hidden}.rv-fhead{background:#ecf1eb;padding:9px 11px}.rv-fhead h3{font:600 14px/1.4 Consolas,monospace;overflow-wrap:anywhere}.rv-fhead small{color:#4c6254}.rv-fhead .rv-actions,.rv-hhead .rv-actions{margin-left:auto}.rv-hhead{padding:5px 11px;border-top:1px solid #d8e3d8}.rv-hhead b{font-size:12px}.rv-keep{color:#27613c}.rv-discard{color:#8b4239}.rv-pending{color:#745a25}.rv-code{background:#fcfcf9;overflow:auto;font:12px/1.55 Consolas,monospace;tab-size:4;max-height:390px}.rv-code code{white-space:pre;font:inherit}.rv-line,.rv-cell{display:grid;align-items:baseline;grid-template-columns:37px 37px 1fr;min-width:max-content}.rv-cell{grid-template-columns:37px 1fr;min-width:0;overflow:auto}.rv-num{text-align:right;padding:0 5px;color:#617064;user-select:none}.rv-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.rv-pair .rv-cell:first-child{border-right:1px solid #c5d1c5}.rv-add{background:#e2f2e4;color:#1f4c2b}.rv-del{background:#fce8e4;color:#763b35}.rv-gap{background:#f4f4f0}.rv-coordinates{padding:3px 9px;background:#e6ecf1;color:#3f5868;white-space:pre-wrap}.rv-footer{position:sticky;bottom:0;background:#fffef9;padding:10px;border:1px solid #cdd7cd;justify-content:space-between;font-size:13px}.rv-file p{padding:6px 10px}.rv-actions button{min-height:28px;padding:3px 8px;font-size:12px}@media(max-width:560px){.rv-toolbar .mono{width:100%}.rv-fhead .rv-actions{margin-left:0}}
+.rv-sides {
+  background: #ecf1eb;
+  color: #405747;
+  font: 600 12px/1.5 system-ui, sans-serif;
+}
+.rv-sides span {
+  padding: 4px 10px;
+  border-bottom: 1px solid #c8d3ca;
+}
+.rv-sides span:first-child { border-right: 1px solid #c8d3ca; }
+.rv-feedback { display: grid; gap: .55rem; margin-bottom: 1rem; padding: 1rem; border: 1px solid #b6c8ba; border-radius: .5rem; }
+.rv-feedback label { font-weight: 600; }
+.rv-feedback textarea { width: 100%; resize: vertical; }
+.rv-feedback small { color: #4e6154; }

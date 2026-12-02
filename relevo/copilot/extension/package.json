@@ -1,0 +1,31 @@
+{
+  "name": "relevo-copilot",
+  "displayName": "Larry's Hoard · GitHub Copilot",
+  "description": "Conecta el modelo de GitHub Copilot elegido en este editor con las tareas del equipo en Larry's Hoard.",
+  "version": "0.2.1",
+  "publisher": "relevo-local",
+  "engines": { "vscode": "^1.95.0" },
+  "categories": ["Machine Learning", "Other"],
+  "main": "./extension.js",
+  "extensionKind": ["workspace"],
+  "capabilities": { "untrustedWorkspaces": { "supported": false }, "virtualWorkspaces": { "supported": false } },
+  "contributes": {
+    "configuration": {
+      "title": "Larry's Hoard",
+      "properties": {
+        "relevo.inputTokenBudget": {
+          "type": "integer",
+          "scope": "resource",
+          "minimum": 0,
+          "maximum": 2000000,
+          "default": 0,
+          "description": "Máximo de tokens de entrada por tanda de Larry's Hoard, sumando selección de archivos y propuesta. Con 0 se usa el límite del modelo por petición."
+        }
+      }
+    },
+    "commands": [
+      { "command": "relevo.connect", "title": "Conectar modelo de GitHub Copilot", "category": "Larry's Hoard" },
+      { "command": "relevo.disconnect", "title": "Desconectar modelo", "category": "Larry's Hoard" }
+    ]
+  }
+}

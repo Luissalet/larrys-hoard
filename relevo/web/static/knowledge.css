@@ -1,0 +1,20 @@
+.knowledge label{display:grid;gap:.35rem;font-size:.82rem;font-weight:650;color:var(--ink)}
+.knowledge input,.knowledge select,.knowledge textarea{width:100%;min-width:0;padding:.55rem .65rem;border:1px solid var(--line);border-radius:5px;background:var(--paper);color:var(--ink)}
+.k-bar{display:grid;grid-template-columns:minmax(15rem,2fr) repeat(3,minmax(6rem,1fr)) auto;align-items:end;gap:.65rem}
+.k-status{color:var(--muted);font-size:.87rem}.k-status:empty{display:none}
+.k-columns{display:grid;grid-template-columns:minmax(16rem,1fr) minmax(0,1.7fr);gap:1rem;margin:1rem 0}
+.k-list{align-self:start;padding:.35rem}.k-list button{display:grid;gap:.3rem;width:100%;text-align:left;word-break:break-word;white-space:normal;background:transparent;border:0;border-bottom:1px solid var(--line);padding:.8rem}
+.k-list button[aria-current=true]{background:#ebf2df;border-radius:4px}.k-list small,.k-list span,.k-meta,.k-url,.k-foot small{color:var(--muted)}.k-list span{font-size:.82rem;line-height:1.4}
+.k-detail{padding:1.25rem;min-width:0;align-self:start;overflow-wrap:anywhere}.k-detail h2{margin:.2rem 0 .6rem}.k-head,.k-foot{display:flex;gap:1rem;justify-content:space-between;align-items:flex-start}
+.k-foot{align-items:center;border-top:1px solid var(--line);margin-top:1.3rem;padding-top:.75rem}.k-url{display:block;font-size:.8rem;margin-top:.25rem}
+.k-body{white-space:pre-wrap;line-height:1.6;margin:1rem 0}.k-tags{display:flex;gap:.4rem;flex-wrap:wrap}.k-tags span{font-size:.78rem;background:#eef1e7;border-radius:4px;padding:.2rem .5rem}
+.k-form,.k-form-cols{display:grid;gap:.8rem}.k-form-cols{grid-template-columns:1fr 1fr}[data-knowledge-card] a{display:block;margin:.35rem 0}
+@media(max-width:900px){.k-bar{grid-template-columns:repeat(2,minmax(0,1fr))}.k-columns{grid-template-columns:minmax(13rem,1fr) minmax(0,1.4fr)}}
+@media(max-width:650px){.k-columns,.k-form-cols{grid-template-columns:1fr}.k-bar>label:first-child{grid-column:1/-1}}
+
+.knowledge .k-permission{display:flex;align-items:center;gap:.5rem}.k-permission input{width:auto}.k-permission-help{color:var(--muted)}
+.k-back { display: none; }
+@media(max-width:650px) {
+  .k-back { display: block; margin-bottom: 8px; padding-left: 0; }
+  .k-detail { scroll-margin-top: 12px; }
+}

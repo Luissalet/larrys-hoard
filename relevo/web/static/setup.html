@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Preparar este puesto · Larry's Hoard</title><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/setup.css"><script defer src="/setup.js"></script></head>
+<body><main class="setup">
+<a class="setup-brand" href="/">Larry's Hoard</a>
+<h1>Preparar este puesto</h1>
+<p>Elige los archivos y el nombre que usas en el planning. Puedes volver aquí para cambiar tus preferencias.</p>
+<form id="setup-form">
+<fieldset><legend>Mi equipo</legend>
+<label>Mi nombre de trabajo<input name="name" required maxlength="120" autocomplete="off"></label>
+<details><summary>Jira o el planning muestran otro nombre</summary>
+<label>Otros nombres tuyos en el planning<textarea name="planning_aliases" rows="2" placeholder="Un nombre completo por línea"></textarea></label>
+<label>Nombres o identificadores tuyos en Jira<textarea name="jira_aliases" rows="2" placeholder="Un nombre, usuario o ID de cuenta por línea"></textarea></label>
+<label>ID o usuario de Jira para distinguir homónimos <small>(opcional)</small><input name="jira_id" maxlength="160"></label>
+<small>Se busca la coincidencia completa en cada fuente. Si indicas un ID, los CSV tendrán que incluirlo como responsable o en «Assignee ID». Las revisiones y fusiones utilizan la cuenta de la forja.</small></details>
+<label>Carpeta del equipo<span class="field-path"><input name="team" required><button type="button" data-browse="team">Explorar</button></span></label>
+<small>Para colaborar por carpeta, elige la copia sincronizada del equipo en este PC. <a id="team-profile" hidden href="/team-start.html">Crear perfil del equipo</a></small></fieldset>
+<fieldset><legend>Fuentes de trabajo</legend>
+<label>Libro del planning <small>(opcional)</small><span class="field-path"><input name="planning"><button type="button" data-browse="planning">Explorar</button></span></label>
+<label>Actualización del planning<select name="planning_mode"><option value="manual">Manual · hoja en línea o exportación</option><option value="file">Escribir en el libro local</option><option value="browser">Receta de navegador configurada por el equipo</option></select></label>
+<label>CSV de Jira <small>(opcional)</small><span class="field-path"><input name="jira_export"><button type="button" data-browse="jira_export">Explorar</button></span></label>
+<small>Si ya utilizas el conector de Jira, puedes dejar el CSV vacío.</small></fieldset>
+<fieldset><legend>Repositorios</legend><div id="repos"></div><button type="button" id="add-repo">Añadir checkout</button></fieldset>
+<fieldset><legend>Asistente de código</legend><label>Motor<select name="engine"></select></label>
+<label>Identificador del modelo <small>(opcional)</small><input name="model" maxlength="160" placeholder="Predeterminado del motor"></label></fieldset>
+<section id="results" aria-live="polite" hidden><h2>Diagnóstico local</h2><ul></ul></section>
+<p id="feedback" role="status"></p>
+<div class="setup-actions"><button type="button" id="diagnose">Comprobar configuración</button><button type="submit" class="primary">Guardar puesto</button></div>
+</form><p id="done" hidden><a href="/">Volver al tablero</a></p>
+<footer><a href="/larrys-hoard-portable.zip" download="larrys-hoard-portable.zip">Descargar Larry's Hoard para otro puesto</a></footer>
+<dialog id="picker"><h2>Elegir ubicación</h2><label>Ruta de la carpeta<input id="folder"></label><div class="picker-nav"><button type="button" id="go">Ir</button><button type="button" id="up">Carpeta superior</button><label>Unidad<select id="drives"></select></label></div><label>Filtrar nombres<input id="filter" type="search"></label><p id="pick-note" role="status"></p><div id="entries"></div><div class="setup-actions"><button type="button" id="cancel">Cancelar</button><button type="button" class="primary" id="choose">Usar esta carpeta</button></div></dialog>
+</main></body></html>

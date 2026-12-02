@@ -1,0 +1,6 @@
+.rule-scope{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin:4px 0 15px}.rule-form,.rule-form label,.rule-scope label{display:grid;gap:6px}.rule-form{gap:12px}.rule-form label,.rule-scope label{font-size:13px;font-weight:600}.rule-form textarea,.rule-form select,.rule-scope select{width:100%;font-weight:400}.rule-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.rule-preview,.rule-conflict{padding:12px 14px;margin-top:14px;border:1px solid #cfd9c9;border-radius:6px;background:#f2f6ee}.rule-text{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;font-size:14px;line-height:1.5;margin:8px 0}.rule-conflict{background:#fff1da;border-color:#e4c497}.rule-conflict button{margin-right:6px}@media(max-width:600px){.rule-grid{grid-template-columns:1fr}}
+.rule-freeze { min-width: 0; margin: 0; padding: 12px 14px; border: 1px solid var(--line); border-radius: 6px; }
+.rule-freeze legend { padding: 0 5px; font-weight: 650; }
+.rule-freeze .sub { margin: 0 0 10px; }
+.rule-freeze input { min-width: 0; width: 100%; }
+.rule-freeze button { margin-top: 8px; }

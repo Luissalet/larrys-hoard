@@ -1,0 +1,11 @@
+body { margin: 0; background: #eff3f0; }
+.team-start { max-width: 50rem; }
+.team-start nav { display: flex; justify-content: space-between; gap: 1rem; }
+.team-start a { color: #185e49; }
+.team-start code { overflow-wrap: anywhere; font-size: .95em; }
+.team-start .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1rem; }
+.team-start .route + .route { border-top: 1px solid #d5dfd9; margin-top: 1rem; }
+.team-start .route h2 { overflow-wrap: anywhere; margin: .9rem 0 0; }
+.team-start button:disabled { opacity: .65; }
+.team-start #flow-preview { color: #315345; }
+@media (max-width: 37rem) { .team-start .pair { grid-template-columns: 1fr; } }

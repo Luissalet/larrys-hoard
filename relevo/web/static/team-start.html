@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Crear perfil de equipo · Larry's Hoard</title>
+  <link rel="stylesheet" href="/setup.css"><link rel="stylesheet" href="/team-start.css">
+  <script defer src="/team-start.js"></script>
+</head>
+<body><main class="setup team-start">
+  <nav><a class="setup-brand" href="/">Larry's Hoard</a><a href="/setup.html">Mi puesto</a></nav>
+  <h1>Crear perfil de equipo</h1>
+  <p id="status" role="status">Cargando el puesto…</p>
+  <p id="destination" hidden>Carpeta activa <code id="folder"></code></p>
+  <form id="team-form" hidden>
+    <fieldset><legend>Equipo y ramas</legend>
+      <label>Nombre del equipo<input name="team" required maxlength="100" autocomplete="organization"></label>
+      <div class="pair"><label>Flujo de trabajo<select name="template"></select></label>
+      <label>Prefijo de rama<input name="prefix" value="feature/" maxlength="40" aria-describedby="flow-preview"></label></div>
+      <p id="flow-preview"></p>
+    </fieldset>
+    <fieldset><legend>Planning</legend>
+      <p id="book-info"></p>
+      <div class="pair"><label>Hoja<input name="sheet" required value="Historias" maxlength="31"></label>
+      <label>Fila de encabezados<input name="header" required type="number" min="1" max="1048575" value="1"></label></div>
+      <p>Escribe el encabezado exacto o una referencia como <code>col:D</code>. La fecha de asignación permite reconocer los encargos de hoy.</p>
+      <div class="pair" id="columns"></div>
+    </fieldset>
+    <fieldset><legend>Jira y GitHub</legend>
+      <div class="pair"><label>URL de Jira <small>(opcional)</small><input name="jira" type="url" placeholder="https://jira.example.test"></label>
+      <label>Clave del proyecto<input name="project" maxlength="40" placeholder="EQUIPO"></label></div>
+      <label>API de GitHub <small>(opcional)</small><input name="forge" type="url" placeholder="https://api.github.com"></label>
+      <small>Para GitHub Enterprise usa la URL de tu servidor con /api/v3. Las credenciales se configuran en cada puesto.</small>
+    </fieldset>
+    <fieldset><legend>Repositorios</legend><p id="route-info"></p><div id="routes"></div></fieldset>
+    <p id="feedback" role="alert"></p>
+    <div class="setup-actions"><button class="primary" type="submit">Crear perfil compartido</button><a href="/">Volver al tablero</a></div>
+  </form>
+  <a id="finish" href="/" hidden>Entrar al tablero</a>
+</main></body></html>

@@ -1,0 +1,18 @@
+{
+  "team": "Equipo Demo",
+  "ticket": {"pattern": "[A-Z][A-Z0-9_]+-[1-9][0-9]*", "url": "https://jira.example.test/browse/{ticket}"},
+  "branch": {"pattern": "feature/{ticket}", "base": "develop"},
+  "commit": {"pattern": "{ticket} {message}"},
+  "components": {
+    "Librería": {"first_pr_base": "develop", "merge_first": "", "promotion": ["develop", "main"],
+                 "release_files": ["CHANGELOG.md"], "version_file": "pyproject.toml"},
+    "Proceso": {"first_pr_base": "@integration", "merge_first": "@integration", "promotion": ["@integration", "develop", "main"]},
+    "Tarea": {"first_pr_base": "@integration", "merge_first": "@integration", "promotion": ["@integration", "develop", "main"]}
+  },
+  "integration_options": ["staging", "qa"],
+  "planning": {
+    "sheet": "Historias", "header_row": 1,
+    "columns": {"title": "Título", "details": "Descripción", "owner": "Responsable", "ticket": "ID JIRA"}
+  },
+  "scans": {"reports": ["reports/*.sarif", "reports/*.json"], "block_on": ["critical", "high"], "secrets": true}
+}

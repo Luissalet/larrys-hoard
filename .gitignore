@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+Agora/
+piloto/
+perfil.json
+.faustus/
+dist/
+
+# Datos y credenciales de un puesto local
+.relevo/
+credenciales.json
+credenciales.json.nuevo
+me.json
+.env
+.env.*
