@@ -123,3 +123,29 @@ class Jira:
 
 
 __all__ = ["Jira", "ConnectorError"]
+
+
+class BrowserJira(Jira):
+    """Read-only connector for a user's interactive Jira sign-in on this workstation."""
+
+    def __init__(self, url, data_dir):
+        super().__init__(url)
+        self.data_dir = data_dir
+
+    def _api(self, method, path, body=None):
+        import re
+        from ..browser import pw
+        resource = path.split("?", 1)[0]
+        if method != "GET" or body is not None:
+            raise ConnectorError("La conexión de Jira con navegador es de solo lectura.")
+        if not re.fullmatch(r"/(?:myself|search|issue/[A-Za-z0-9_]+-[0-9]+|project/[A-Za-z0-9_]+)", resource):
+            raise ConnectorError("Esta consulta de Jira no está disponible en modo de lectura.")
+        return pw.read_jira_json(self.data_dir, self.url + "/rest/api/2" + path)
+
+    def verify(self, project=""):
+        who = self.myself()
+        if not who:
+            raise ConnectorError("Jira no ha identificado tu cuenta.")
+        if project and self._api("GET", "/project/" + quote(project, safe="")).get("key") != project:
+            raise ConnectorError("No se ha podido confirmar la lectura del proyecto configurado.")
+        return "Sesión verificada: " + who + (" · proyecto " + project if project else "") + " · solo lectura."

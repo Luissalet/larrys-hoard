@@ -25,6 +25,7 @@ import subprocess
 import sys
 import threading
 import time
+from urllib.parse import urlsplit
 from pathlib import Path
 
 CHANNELS = {
@@ -135,17 +136,22 @@ _LOCK = threading.Lock()
 def _worker(data_dir, channel: str = "", headless: bool = False) -> _Worker:
     global _WORKER
     with _LOCK:
-        if _WORKER is not None and _WORKER.alive() and _WORKER.headless == headless:
+        directory = (Path(data_dir) / "navegador").resolve()
+        if (_WORKER is not None and _WORKER.alive() and _WORKER.headless == headless
+                and _WORKER.profile_dir == directory and (not channel or _WORKER.channel == channel)):
             return _WORKER
         if _WORKER is not None:
             _WORKER.close()
+            _WORKER.thread.join(10)
+            if _WORKER.thread.is_alive():
+                raise BrowserError("El navegador sigue ocupado. Inténtalo de nuevo cuando termine.")
         if not installed():
             raise BrowserError("Playwright no está instalado en este puesto. Instálalo desde «Conexiones».")
         available = channels()
         channel = channel or (available[0] if available else "")
         if not channel:
             raise BrowserError("No se encuentra Edge ni Chrome en este puesto.")
-        w = _Worker(Path(data_dir) / "navegador", channel, headless)
+        w = _Worker(directory, channel, headless)
         w.ready.wait(60)
         if w.error:
             raise BrowserError("No se pudo abrir el navegador: " + w.error)
@@ -173,6 +179,35 @@ def open_url(data_dir, url: str, channel: str = "") -> str:
         page.bring_to_front()
         return page.title()
     return _worker(data_dir, channel, headless=False).call(go)
+
+
+def read_jira_json(data_dir, url):
+    """Read an authenticated Jira resource in the workstation's dedicated browser."""
+    from ..connectors._http import ConnectorError
+    parsed = urlsplit(url)
+    if parsed.scheme != "https" or not parsed.hostname or parsed.username or parsed.password:
+        raise ConnectorError("Configura una dirección HTTPS de Jira sin credenciales.")
+    def read(ctx):
+        page = ctx.new_page()
+        try:
+            response = page.goto(url, wait_until="commit", timeout=25000)
+            if not response:
+                return None, 0
+            actual = urlsplit(response.url)
+            if (actual.scheme, actual.netloc, actual.path) != (parsed.scheme, parsed.netloc, parsed.path):
+                return None, 401
+            if not response.ok or "json" not in response.headers.get("content-type", "").lower():
+                return None, response.status
+            return response.json(), response.status
+        finally:
+            page.close()
+    try:
+        data, status = _worker(data_dir, headless=False).call(read)
+    except BrowserError as exc:
+        raise ConnectorError("No se pudo leer Jira con el navegador del puesto. Reabre Jira desde Conexiones.") from exc
+    if isinstance(data, dict):
+        return data
+    raise ConnectorError(f"Jira no devolvió datos de la API (HTTP {status}). Comprueba la sesión y el acceso al proyecto.", status)
 
 
 def capture(data_dir, url: str, out_file, full_page: bool = True, headless: bool = True, channel: str = "") -> dict:

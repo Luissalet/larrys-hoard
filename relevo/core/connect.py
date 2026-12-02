@@ -152,6 +152,29 @@ def install_bridge() -> str:
     return "Extensión instalada. En VS Code: paleta de comandos → «Larry's Hoard: Conectar modelo»."
 
 
+def select_jira_browser(service, enable):
+    from ..connectors.jira import BrowserJira
+    cfg = service.profile["jira"]
+    url = cfg.get("url", "").rstrip("/")
+    if enable:
+        if not url:
+            raise ValueError("Configura primero la dirección de Jira en el perfil.")
+        try:
+            detail = BrowserJira(url, service.data).verify(cfg.get("project", ""))
+        except ConnectorError as exc:
+            return {"ok": False, "detail": str(exc)}
+    else:
+        detail = "Sesión de Jira desvinculada del conector de lectura."
+    with service._lock:
+        me = service._read_me()
+        if enable:
+            me["jira_browser_url"] = url
+        else:
+            me.pop("jira_browser_url", None)
+        service._write_me(me)
+    return {"ok": True, "detail": detail}
+
+
 def overview(service) -> dict:
     p, me = service.profile, service._read_me()
     api, jira_url = p["forge"].get("api", ""), p["jira"].get("url", "")
@@ -172,6 +195,7 @@ def overview(service) -> dict:
                   "token_page": ("" if not host else re.sub(r"/rest/api/[\d.]+$", "", api) + "/account" if service.forge_kind() == "bitbucket"
                                  else f"https://{host}/settings/tokens/new?scopes=repo&description=Larry%27s%20Hoard")},
         "jira": {"url": jira_url, "connected": bool(jira_url and saved.get("jira")), "project": p["jira"].get("project", ""),
+                 "browser_session": bool(jira_url and service._read_me().get("jira_browser_url") == jira_url.rstrip("/")),
                  "token_page": (jira_url.rstrip("/") + "/secure/ViewProfile.jspa?selectedTab=com.atlassian.pats.pats-plugin:jira-user-personal-access-tokens"
                                 if jira_url and "atlassian.net" not in jira_url else "https://id.atlassian.com/manage-profile/security/api-tokens" if jira_url else ""),
                  "export": me.get("jira_export", "")},
@@ -266,6 +290,9 @@ def test(service, what: str) -> dict:
             jira = service.jira()
             if not jira:
                 return {"ok": False, "detail": "Falta la dirección de Jira en el perfil o el token en este puesto."}
+            from ..connectors.jira import BrowserJira
+            if isinstance(jira, BrowserJira):
+                return {"ok": True, "detail": jira.verify(service.profile["jira"].get("project", ""))}
             who, cfg = jira.myself(), service.profile["jira"]
             if not cfg.get("project"):
                 return {"ok": True, "detail": f"Conectado como {who}."}

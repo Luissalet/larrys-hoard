@@ -18,7 +18,7 @@ from ..agents import engines
 from ..connectors import jira_csv
 from ..connectors._http import ConnectorError
 from ..connectors.github import GitHub
-from ..connectors.jira import Jira
+from ..connectors.jira import BrowserJira, Jira
 from . import gitobs, reports, local_templates
 from .events import EventLog, slug
 from .identity import Assignments, normalized
@@ -168,7 +168,12 @@ class Service:
 
     def jira(self) -> Jira | None:
         cfg, tok = self.profile["jira"], self._tokens()
-        return Jira(cfg["url"], tok.get("jira", ""), tok.get("jira_user", "")) if cfg.get("url") and tok.get("jira") else None
+        url = cfg.get("url", "").rstrip("/")
+        if url and tok.get("jira"):
+            return Jira(url, tok["jira"], tok.get("jira_user", ""))
+        if url and self._read_me().get("jira_browser_url") == url:
+            return BrowserJira(url, self.data)
+        return None
 
     def forge(self, repo: str) -> GitHub | None:
         cfg = self.profile["forge"]

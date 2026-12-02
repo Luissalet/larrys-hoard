@@ -337,6 +337,8 @@ class Handler(BaseHTTPRequestHandler):
             if op == "forge":
                 connect.save_team_forge(s, str(d.get("api", "")), d.get("repos") or {}, str(d.get("kind", "")))
                 return connect.overview(s)
+            if op in ("jira-browser", "jira-browser-off"):
+                return connect.select_jira_browser(s, op == "jira-browser")
             if op == "test":
                 return connect.test(s, str(d.get("what", "")))
             if op == "diagnostic":
