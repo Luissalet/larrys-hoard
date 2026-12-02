@@ -31,6 +31,7 @@ class TeamStartTests(unittest.TestCase):
             ["Corregir [A+] hoy", "", "Ada", "EQ-5", "2026-11-20"],
         ])
         self.s.set_me({"repos": {"conta": str(checkout)}, "planning": str(book), "tokens": {"jira": "TOKEN-PRIVADO"}})
+        self.assertNotIn("folder", team_start.view(self.s))
         self.assertEqual(team_start.view(self.s)["repos"], ["conta"])
         old_stamp = self.peer.state()["stamp"]
         result = team_start.create(self.s, {

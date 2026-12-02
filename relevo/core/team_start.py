@@ -49,7 +49,7 @@ def view(service):
     external = not service._uses_team_profile
     present = os.path.lexists(target) or external
     return {"exists": present, "external": external, "team": service.profile["team"] if present else "",
-            "folder": str(service.team.resolve()), "repos": sorted(
+            "repos": sorted(
                 (r for r in service.me()["repos"] if len(r) <= 150 and ALIAS.fullmatch(r)), key=str.casefold),
             "planningLinked": bool(service.me()["planning"]), "templates": FLOW}
 

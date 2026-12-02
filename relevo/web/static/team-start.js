@@ -100,8 +100,6 @@
   }
   function start(data) {
     state = data;
-    $("destination").hidden = false;
-    $("folder").textContent = data.folder;
     if (data.exists) return showExisting("Perfil activo de " + data.team + (data.external ? " en una ubicación configurada para este puesto." : "."));
     $("status").textContent = "Define una vez el flujo de ramas, las columnas y los repositorios que usará el equipo.";
     for (const [id, f] of Object.entries(data.templates)) option(field("template"), id, f.label);
